@@ -54,67 +54,126 @@ const tryMessages = [
 const questions = [
 
 {
-question:"What color is the sun?",
-answers:["Blue","Yellow","Purple","Black"],
-correct:"Yellow"
-},
-
-{
-question:"Which animal says 'Meow'?",
-answers:["Dog","Cat","Cow","Duck"],
-correct:"Cat"
-},
-
-{
-question:"How many legs does a spider have?",
-answers:["4","6","8","10"],
+question:"What is 5 + 3?",
+answers:["6","7","8","9"],
 correct:"8"
 },
 
 {
-question:"What comes after the number 9?",
-answers:["8","10","11","12"],
+question:"What is 10 - 4?",
+answers:["5","6","7","8"],
+correct:"6"
+},
+
+{
+question:"What is 4 + 7?",
+answers:["10","11","12","13"],
+correct:"11"
+},
+
+{
+question:"What is 9 - 5?",
+answers:["3","4","5","6"],
+correct:"4"
+},
+
+{
+question:"What is 6 + 6?",
+answers:["10","11","12","13"],
+correct:"12"
+},
+
+{
+question:"What is 13 - 7?",
+answers:["5","6","7","8"],
+correct:"6"
+},
+
+{
+question:"What is 2 × 4?",
+answers:["6","8","10","12"],
+correct:"8"
+},
+
+{
+question:"What is 10 ÷ 2?",
+answers:["4","5","6","7"],
+correct:"5"
+},
+
+{
+question:"What is 8 + 5?",
+answers:["11","12","13","14"],
+correct:"13"
+},
+
+{
+question:"What is 15 - 6?",
+answers:["8","9","10","11"],
+correct:"9"
+},
+
+{
+question:"What is 5 × 2?",
+answers:["8","9","10","12"],
 correct:"10"
 },
 
 {
-question:"Which fruit is usually red?",
-answers:["Apple","Banana","Blueberry","Coconut"],
-correct:"Apple"
+question:"What is 20 ÷ 5?",
+answers:["3","4","5","6"],
+correct:"4"
 },
 
 {
-question:"Which shape has three sides?",
-answers:["Circle","Square","Triangle","Rectangle"],
-correct:"Triangle"
+question:"What is 7 + 8?",
+answers:["13","14","15","16"],
+correct:"15"
 },
 
 {
-question:"Which planet do we live on?",
-answers:["Mars","Earth","Jupiter","Saturn"],
-correct:"Earth"
+question:"What is 18 - 9?",
+answers:["7","8","9","10"],
+correct:"9"
 },
 
 {
-question:"What do bees make?",
-answers:["Juice","Honey","Ice cream","Milk"],
-correct:"Honey"
+question:"What is 3 × 5?",
+answers:["10","12","15","18"],
+correct:"15"
 },
 
 {
-question:"Which season is usually the coldest?",
-answers:["Summer","Winter","Spring","Autumn"],
-correct:"Winter"
+question:"What is 12 ÷ 2?",
+answers:["5","6","7","8"],
+correct:"6"
 },
 
 {
-question:"Which of these can fly?",
-answers:["Fish","Bird","Snake","Elephant"],
-correct:"Bird"
+question:"What is 9 + 9?",
+answers:["16","17","18","19"],
+correct:"18"
+},
+
+{
+question:"What is 14 - 8?",
+answers:["5","6","7","8"],
+correct:"6"
+},
+
+{
+question:"What is 10 + 10?",
+answers:["18","19","20","21"],
+correct:"20"
+},
+
+{
+question:"What is 4 × 5?",
+answers:["16","18","20","24"],
+correct:"20"
 }
 
 ];
-
 // ===== Shuffle =====
 
 function shuffle(array){
