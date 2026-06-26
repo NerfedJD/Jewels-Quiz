@@ -9,55 +9,27 @@
 </head>
 <body>
 
-<!-- Background -->
-<div id="background">
-  <div class="cloud">☁️</div>
-  <div class="cloud">☁️</div>
-  <div class="cloud">☁️</div>
-
-  <div class="star">⭐</div>
-  <div class="star">🌟</div>
-  <div class="star">✨</div>
-</div>
-
 <div class="container">
 
-  <!-- Start Screen -->
   <section id="startScreen" class="card active">
-
     <h1>Fun Kids Quiz</h1>
 
-    <p>
-      Answer all 10 questions and see how many you can get right!
-    </p>
+    <p>Answer 20 math questions and test your brain!</p>
 
-    <input
-      type="text"
-      id="playerName"
-      placeholder="Enter your name"
-      maxlength="20"
-    >
+    <input type="text" id="playerName" placeholder="Enter your name" maxlength="20">
 
-    <button id="startBtn">
-      Start Quiz
-    </button>
-
+    <button id="startBtn">Start Quiz</button>
   </section>
 
-  <!-- Quiz Screen -->
   <section id="quizScreen" class="card hidden">
 
     <div class="progress-wrapper">
       <div id="progressBar"></div>
     </div>
 
-    <div id="questionCounter">
-      Question 1 of 10
-    </div>
+    <div id="questionCounter"></div>
 
-    <h2 id="questionText">
-      Question
-    </h2>
+    <h2 id="questionText"></h2>
 
     <div id="answers"></div>
 
@@ -65,63 +37,27 @@
 
   </section>
 
-  <!-- Result Screen -->
   <section id="resultScreen" class="card hidden">
-
-    <div class="celebration">
-      🏆 ⭐ 🎉
-    </div>
 
     <h1>Quiz Complete!</h1>
 
     <div id="finalMessage"></div>
-
     <div id="scoreDisplay"></div>
 
-    <button id="certificateBtn">
-      View Certificate
-    </button>
-
-    <button id="playAgainBtn">
-      Play Again
-    </button>
+    <button id="certificateBtn">View Certificate</button>
+    <button id="playAgainBtn">Play Again</button>
 
   </section>
 
-  <!-- Certificate -->
   <section id="certificateScreen" class="card hidden">
 
-    <div class="certificate">
+    <h1>Certificate</h1>
 
-      <h1>
-        Fun Kids Quiz Certificate
-      </h1>
+    <p>This belongs to</p>
+    <h2 id="certificateName"></h2>
 
-      <p>
-        This certificate proudly belongs to
-      </p>
-
-      <h2 id="certificateName">
-        Name
-      </h2>
-
-      <p>
-        For completing the Fun Kids Quiz!
-      </p>
-
-      <div class="certificate-stars">
-        ⭐ 🌟 ⭐
-      </div>
-
-    </div>
-
-    <button id="printBtn">
-      Print Certificate
-    </button>
-
-    <button id="backBtn">
-      Back
-    </button>
+    <button id="backBtn">Back</button>
+    <button id="printBtn">Print</button>
 
   </section>
 
@@ -132,4 +68,4 @@
 <script src="script.js"></script>
 
 </body>
-  </html>
+</html>
