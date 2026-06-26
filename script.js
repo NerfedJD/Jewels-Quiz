@@ -1,3 +1,5 @@
+// ===== Elements =====
+
 const startScreen = document.getElementById("startScreen");
 const quizScreen = document.getElementById("quizScreen");
 const resultScreen = document.getElementById("resultScreen");
@@ -10,9 +12,11 @@ const printBtn = document.getElementById("printBtn");
 const backBtn = document.getElementById("backBtn");
 
 const playerNameInput = document.getElementById("playerName");
+
 const questionText = document.getElementById("questionText");
 const answersDiv = document.getElementById("answers");
 const feedbackDiv = document.getElementById("feedback");
+
 const progressBar = document.getElementById("progressBar");
 const questionCounter = document.getElementById("questionCounter");
 
@@ -20,88 +24,98 @@ const finalMessage = document.getElementById("finalMessage");
 const scoreDisplay = document.getElementById("scoreDisplay");
 const certificateName = document.getElementById("certificateName");
 
+// ===== Game Variables =====
+
 let playerName = "";
 let score = 0;
 let currentQuestion = 0;
 let quizQuestions = [];
 
+// ===== Messages =====
+
 const correctMessages = [
-"🎉 Awesome!",
-"🌟 Super Smart!",
-"🦄 Great Job!",
-"✨ Fantastic!",
-"🥳 You got it!"
+"Awesome!",
+"Great Job!",
+"Fantastic!",
+"Excellent!",
+"You got it!"
 ];
 
 const tryMessages = [
-"😊 Nice try!",
-"🌈 Keep going!",
-"💖 You're doing great!",
-"⭐ Good effort!",
-"🌸 Keep having fun!"
+"Nice try!",
+"Keep going!",
+"Good effort!",
+"You can do it!",
+"Keep learning!"
 ];
 
+// ===== Quiz Questions =====
+
 const questions = [
+
 {
-question:"What color is the sky on a sunny day?",
-answers:["Blue","Purple","Orange","Pink"],
-correct:"Blue"
+question:"What color is the sun?",
+answers:["Blue","Yellow","Purple","Black"],
+correct:"Yellow"
 },
+
 {
 question:"Which animal says 'Meow'?",
-answers:["Cat","Dog","Cow","Duck"],
+answers:["Dog","Cat","Cow","Duck"],
 correct:"Cat"
 },
+
 {
 question:"How many legs does a spider have?",
-answers:["8","4","2","10"],
+answers:["4","6","8","10"],
 correct:"8"
 },
+
 {
-question:"Which shape is round?",
+question:"What comes after the number 9?",
+answers:["8","10","11","12"],
+correct:"10"
+},
+
+{
+question:"Which fruit is usually red?",
+answers:["Apple","Banana","Blueberry","Coconut"],
+correct:"Apple"
+},
+
+{
+question:"Which shape has three sides?",
 answers:["Circle","Square","Triangle","Rectangle"],
-correct:"Circle"
+correct:"Triangle"
 },
+
 {
-question:"Which fruit is yellow?",
-answers:["Banana","Apple","Grape","Cherry"],
-correct:"Banana"
+question:"Which planet do we live on?",
+answers:["Mars","Earth","Jupiter","Saturn"],
+correct:"Earth"
 },
-{
-question:"How many fingers are on one hand?",
-answers:["5","3","7","10"],
-correct:"5"
-},
-{
-question:"Which animal can fly?",
-answers:["Bird","Fish","Dog","Cat"],
-correct:"Bird"
-},
+
 {
 question:"What do bees make?",
-answers:["Honey","Milk","Juice","Cake"],
+answers:["Juice","Honey","Ice cream","Milk"],
 correct:"Honey"
 },
+
 {
-question:"What do you wear on your feet?",
-answers:["Shoes","Hat","Gloves","Scarf"],
-correct:"Shoes"
+question:"Which season is usually the coldest?",
+answers:["Summer","Winter","Spring","Autumn"],
+correct:"Winter"
 },
+
 {
-question:"What shines at night?",
-answers:["Moon","Banana","Chair","Book"],
-correct:"Moon"
-},
-{
-question:"Would you like ice cream?",
-answers:[
-"YES 🍦",
-"YES PLEASE 🍦🍦",
-"OF COURSE 🍦🍦🍦"
-],
-correct:"ALL"
+question:"Which of these can fly?",
+answers:["Fish","Bird","Snake","Elephant"],
+correct:"Bird"
 }
+
 ];
+
+// ===== Shuffle =====
 
 function shuffle(array){
 
@@ -110,10 +124,14 @@ for(let i=array.length-1;i>0;i--){
 const j=Math.floor(Math.random()*(i+1));
 
 [array[i],array[j]]=[array[j],array[i]];
+
 }
 
 return array;
+
 }
+
+// ===== Change Screens =====
 
 function showScreen(screen){
 
@@ -121,46 +139,51 @@ function showScreen(screen){
 .forEach(s=>s.classList.add("hidden"));
 
 screen.classList.remove("hidden");
+
 }
+
+// ===== Start Quiz =====
 
 function startQuiz(){
 
 playerName = playerNameInput.value.trim();
 
-if(playerName === ""){
-playerName = "Super Star";
+if(playerName===""){
+playerName="Super Star";
 }
 
-score = 0;
-currentQuestion = 0;
+score=0;
+currentQuestion=0;
 
-quizQuestions = shuffle([...questions]);
+quizQuestions=shuffle([...questions]);
 
 showScreen(quizScreen);
 
 loadQuestion();
+
 }
 
-function loadQuestion(){
+// ===== Load Question =====
 
-feedbackDiv.innerHTML = "";
+function loadQuestion() {
+
+feedbackDiv.textContent = "";
 
 const q = quizQuestions[currentQuestion];
 
 questionCounter.textContent =
-`Question ${currentQuestion+1} of ${quizQuestions.length}`;
+`Question ${currentQuestion + 1} of ${quizQuestions.length}`;
 
 progressBar.style.width =
-`${(currentQuestion/quizQuestions.length)*100}%`;
+`${((currentQuestion + 1) / quizQuestions.length) * 100}%`;
 
 questionText.textContent = q.question;
 
 answersDiv.innerHTML = "";
 
-const shuffledAnswers =
-shuffle([...q.answers]);
+const shuffledAnswers = shuffle([...q.answers]);
 
-shuffledAnswers.forEach(answer=>{
+shuffledAnswers.forEach(answer => {
 
 const btn = document.createElement("button");
 
@@ -168,7 +191,7 @@ btn.className = "answer-btn";
 
 btn.textContent = answer;
 
-btn.onclick = ()=>checkAnswer(answer,q,btn);
+btn.onclick = () => checkAnswer(answer, q, btn);
 
 answersDiv.appendChild(btn);
 
@@ -176,23 +199,15 @@ answersDiv.appendChild(btn);
 
 }
 
-function checkAnswer(answer,q,button){
+// ===== Check Answer =====
 
-const buttons =
-document.querySelectorAll(".answer-btn");
+function checkAnswer(answer, q, button) {
 
-buttons.forEach(btn=>btn.disabled=true);
+const buttons = document.querySelectorAll(".answer-btn");
 
-let correct = false;
+buttons.forEach(btn => btn.disabled = true);
 
-if(q.correct === "ALL"){
-correct = true;
-}
-else{
-correct = answer === q.correct;
-}
-
-if(correct){
+if (answer === q.correct) {
 
 score++;
 
@@ -200,62 +215,78 @@ button.classList.add("correct");
 
 feedbackDiv.textContent =
 correctMessages[
-Math.floor(Math.random()*correctMessages.length)
+Math.floor(Math.random() * correctMessages.length)
 ];
 
 playHappySound();
+
 createConfetti();
 
-}else{
+} else {
 
 button.classList.add("wrong");
 
+buttons.forEach(btn => {
+
+if (btn.textContent === q.correct) {
+btn.classList.add("correct");
+}
+
+});
+
 feedbackDiv.textContent =
 tryMessages[
-Math.floor(Math.random()*tryMessages.length)
+Math.floor(Math.random() * tryMessages.length)
 ];
 
 playOopsSound();
+
 }
 
-setTimeout(()=>{
+setTimeout(() => {
 
 currentQuestion++;
 
-if(currentQuestion < quizQuestions.length){
+if (currentQuestion < quizQuestions.length) {
 
 loadQuestion();
 
-}else{
+} else {
 
 showResults();
 
 }
 
-},1500);
+}, 1500);
 
 }
 
-function showResults(){
+// ===== Show Results =====
+
+function showResults() {
 
 showScreen(resultScreen);
 
 let message = "";
 
-if(score <= 3){
+if (score <= 3) {
 
-message =
-"🐣 You're learning and that's amazing!";
+message = "Good try! Keep learning!";
 
-}else if(score <= 7){
+}
+else if (score <= 7) {
 
-message =
-"🌟 Great job, Junior Genius!";
+message = "Great job! You're doing really well!";
 
-}else{
+}
+else if (score <= 9) {
 
-message =
-"👑 WOW! You're a Super Brain Champion!";
+message = "Excellent! You're a quiz superstar!";
+
+}
+else {
+
+message = "Perfect Score! Amazing work!";
 
 }
 
@@ -268,144 +299,137 @@ certificateName.textContent = playerName;
 
 createConfetti();
 
-}
+  }
 
-function createConfetti(){
+// ===== Confetti =====
 
-const container =
-document.getElementById("confettiContainer");
+function createConfetti() {
 
-for(let i=0;i<40;i++){
+const container = document.getElementById("confettiContainer");
 
-const piece =
-document.createElement("div");
+for (let i = 0; i < 40; i++) {
+
+const piece = document.createElement("div");
 
 piece.className = "confetti";
 
-piece.style.left =
-Math.random()*100 + "vw";
+piece.style.left = Math.random() * 100 + "vw";
 
-piece.style.background =
-[
+piece.style.background = [
 "#ff8ec7",
 "#8fd3ff",
 "#ffe27a",
 "#8ff0b8",
 "#b18cff"
-][Math.floor(Math.random()*5)];
+][Math.floor(Math.random() * 5)];
 
 piece.style.animationDuration =
-(2 + Math.random()*2) + "s";
+(2 + Math.random() * 2) + "s";
 
 container.appendChild(piece);
 
-setTimeout(()=>{
+setTimeout(() => {
 piece.remove();
-},4000);
+}, 4000);
 
 }
 
 }
 
-function playHappySound(){
+// ===== Happy Sound =====
 
-try{
+function playHappySound() {
+
+try {
 
 const ctx =
-new (window.AudioContext ||
-window.webkitAudioContext)();
+new (window.AudioContext || window.webkitAudioContext)();
 
-const osc =
-ctx.createOscillator();
+const osc = ctx.createOscillator();
+const gain = ctx.createGain();
 
-const gain =
-ctx.createGain();
-
-osc.type="sine";
-osc.frequency.value=700;
+osc.type = "sine";
+osc.frequency.value = 700;
 
 osc.connect(gain);
 gain.connect(ctx.destination);
 
-osc.start();
-
-gain.gain.setValueAtTime(
-0.15,
-ctx.currentTime
-);
-
+gain.gain.setValueAtTime(0.15, ctx.currentTime);
 gain.gain.exponentialRampToValueAtTime(
 0.0001,
-ctx.currentTime+0.3
+ctx.currentTime + 0.3
 );
 
-osc.stop(ctx.currentTime+0.3);
+osc.start();
+osc.stop(ctx.currentTime + 0.3);
 
-}catch(e){}
+} catch (e) {}
 
 }
 
-function playOopsSound(){
+// ===== Wrong Answer Sound =====
 
-try{
+function playOopsSound() {
+
+try {
 
 const ctx =
-new (window.AudioContext ||
-window.webkitAudioContext)();
+new (window.AudioContext || window.webkitAudioContext)();
 
-const osc =
-ctx.createOscillator();
+const osc = ctx.createOscillator();
+const gain = ctx.createGain();
 
-const gain =
-ctx.createGain();
-
-osc.type="triangle";
-osc.frequency.value=300;
+osc.type = "triangle";
+osc.frequency.value = 300;
 
 osc.connect(gain);
 gain.connect(ctx.destination);
 
-osc.start();
-
-gain.gain.setValueAtTime(
-0.12,
-ctx.currentTime
-);
-
+gain.gain.setValueAtTime(0.12, ctx.currentTime);
 gain.gain.exponentialRampToValueAtTime(
 0.0001,
-ctx.currentTime+0.25
+ctx.currentTime + 0.25
 );
 
-osc.stop(ctx.currentTime+0.25);
+osc.start();
+osc.stop(ctx.currentTime + 0.25);
 
-}catch(e){}
+} catch (e) {}
 
 }
 
-certificateBtn.onclick = ()=>{
+// ===== Buttons =====
+
+certificateBtn.onclick = () => {
 
 showScreen(certificateScreen);
 
 };
 
-backBtn.onclick = ()=>{
+backBtn.onclick = () => {
 
 showScreen(resultScreen);
 
 };
 
-printBtn.onclick = ()=>{
+printBtn.onclick = () => {
 
 window.print();
 
 };
 
-playAgainBtn.onclick = ()=>{
+playAgainBtn.onclick = () => {
 
 showScreen(startScreen);
 
 playerNameInput.value = "";
+
+score = 0;
+currentQuestion = 0;
+
+progressBar.style.width = "0%";
+
+feedbackDiv.textContent = "";
 
 };
 
