@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🌈 Super Fun Brain Quiz 🌈</title>
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Background -->
+<div id="background">
+  <div class="cloud">☁️</div>
+  <div class="cloud">☁️</div>
+  <div class="cloud">☁️</div>
+
+  <div class="star">⭐</div>
+  <div class="star">🌟</div>
+  <div class="star">✨</div>
+</div>
+
+<!-- App -->
+<div class="container">
+
+  <!-- Start Screen -->
+  <section id="startScreen" class="card active">
+    <h1>🌈 The Super Fun Brain Quiz 🌈</h1>
+
+    <p>
+      Welcome to the most fun quiz ever!
+    </p>
+
+    <input
+      type="text"
+      id="playerName"
+      placeholder="Enter your name"
+      maxlength="20"
+    >
+
+    <button id="startBtn">
+      Start Quiz 🚀
+    </button>
+  </section>
+
+  <!-- Quiz Screen -->
+  <section id="quizScreen" class="card hidden">
+
+    <div class="progress-wrapper">
+      <div id="progressBar"></div>
+    </div>
+
+    <div id="questionCounter">
+      Question 1 of 11
+    </div>
+
+    <h2 id="questionText">
+      Question
+    </h2>
+
+    <div id="answers"></div>
+
+    <div id="feedback"></div>
+
+  </section>
+
+  <!-- Result Screen -->
+  <section id="resultScreen" class="card hidden">
+
+    <div class="celebration">
+      🏆 ⭐ 🎉
+    </div>
+
+    <h1>Quiz Complete!</h1>
+
+    <div id="finalMessage"></div>
+
+    <div id="scoreDisplay"></div>
+
+    <button id="certificateBtn">
+      View Certificate
+    </button>
+
+    <button id="playAgainBtn">
+      Play Again 🔄
+    </button>
+
+  </section>
+
+  <!-- Certificate Screen -->
+  <section id="certificateScreen" class="card hidden">
+
+    <div class="certificate">
+
+      <h1>
+        🏆 Super Fun Brain Quiz Certificate
+      </h1>
+
+      <p>
+        This certificate proudly belongs to
+      </p>
+
+      <h2 id="certificateName">
+        Name
+      </h2>
+
+      <p>
+        For using an amazing brain today!
+      </p>
+
+      <div class="certificate-stars">
+        ⭐ 🌟 ⭐
+      </div>
+
+    </div>
+
+    <button id="printBtn">
+      Print Certificate 🖨️
+    </button>
+
+    <button id="backBtn">
+      Back
+    </button>
+
+  </section>
+
+</div>
+
+<!-- Confetti Container -->
+<div id="confettiContainer"></div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
